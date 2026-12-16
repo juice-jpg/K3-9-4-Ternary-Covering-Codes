@@ -1,9 +1,10 @@
 """Scoped Lean 4.19.0 replay; caches are optional and never archived as proofs."""
 from pathlib import Path
 import sys,os,re,time,hashlib,json,subprocess as sp,resource,argparse,tempfile,math
+if not __debug__:
+ raise SystemExit('Python assertions are required; run without -O or -OO')
 root=Path(__file__).resolve().parent
 src=root/'proof'
-assert __debug__,'Python assertions are required'
 parser=argparse.ArgumentParser()
 parser.add_argument("lean",type=Path)
 parser.add_argument('targets',nargs='*')
@@ -98,7 +99,9 @@ def work(cache):
    elif pending:
     assert args.budget and time.monotonic()-checkpoint_start>=args.budget,'no buildable module'
     print('CHECKPOINT',len(stats),'of',len(order),flush=True)
-    if not args.resume:return
+    if not args.resume:
+     print('Verification incomplete; rerun with the same cache to continue.',file=sys.stderr,flush=True)
+     raise SystemExit(75)
     checkpoint_start=time.monotonic();first=True
  assert len(stats)==len(order)
  records={k:stats[k] for k in order}

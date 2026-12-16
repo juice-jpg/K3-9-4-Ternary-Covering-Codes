@@ -4,7 +4,8 @@ This is not a Lean checker. Running verify_graph.py from source is indispensable
 """
 import hashlib,sys,re,json,os,argparse
 from pathlib import Path
-assert __debug__
+if not __debug__:
+ raise SystemExit('Python assertions are required; run without -O or -OO')
 ver='6caaee842e9495688c1567e78c0e68dbb96942aa'
 def digest(b):return hashlib.sha256(b).hexdigest()
 def axiomLog(t,log):
