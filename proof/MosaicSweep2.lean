@@ -1,0 +1,14 @@
+import MosaicReject16
+import MosaicReject17
+import MosaicReject18
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 48000000
+set_option exponentiation.threshold 1500000
+namespace K3.Fair.Reef
+namespace Marks
+theorem ruled2q0 (h:Layer view2) : Verified Empty pile2Row0 := (Verified.cut (Verified.cut (Verified.cut (Verified.cut (Verified.leaf (b:=1080) (c:=742) (d:=754) (reject5167230028 h)) (Verified.cut (Verified.leaf (b:=1089) (c:=733) (d:=737) (reject5210257049 h)) (Verified.leaf (b:=1089) (c:=1057) (d:=60) (reject5210964960 h)))) (Verified.cut (Verified.cut (Verified.leaf (b:=1089) (c:=1461) (d:=601) (reject5211849049 h)) (Verified.leaf (b:=1089) (c:=1461) (d:=682) (reject5211849130 h))) (Verified.cut (Verified.leaf (b:=1089) (c:=1461) (d:=1324) (reject5211849772 h)) (Verified.leaf (b:=1089) (c:=1461) (d:=2053) (reject5211850501 h))))) (Verified.cut (Verified.cut (Verified.cut (Verified.leaf (b:=1089) (c:=1461) (d:=2134) (reject5211850582 h)) (Verified.leaf (b:=1089) (c:=1461) (d:=2140) (reject5211850588 h))) (Verified.cut (Verified.leaf (b:=1089) (c:=1705) (d:=735) (reject5212382811 h)) (Verified.leaf (b:=1092) (c:=730) (d:=1784) (reject5224600442 h)))) (Verified.cut (Verified.cut (Verified.leaf (b:=1092) (c:=730) (d:=1811) (reject5224600469 h)) (Verified.leaf (b:=1092) (c:=730) (d:=2027) (reject5224600685 h))) (Verified.cut (Verified.leaf (b:=1092) (c:=730) (d:=2054) (reject5224600712 h)) (Verified.leaf (b:=1092) (c:=730) (d:=2108) (reject5224600766 h)))))) (Verified.cut (Verified.cut (Verified.cut (Verified.leaf (b:=1092) (c:=730) (d:=2135) (reject5224600793 h)) (Verified.cut (Verified.leaf (b:=1092) (c:=1459) (d:=1443) (reject5226194424 h)) (Verified.leaf (b:=1092) (c:=1459) (d:=1449) (reject5226194430 h)))) (Verified.cut (Verified.cut (Verified.leaf (b:=1092) (c:=1459) (d:=1452) (reject5226194433 h)) (Verified.leaf (b:=1092) (c:=1459) (d:=2169) (reject5226195150 h))) (Verified.cut (Verified.leaf (b:=1092) (c:=1701) (d:=928) (reject5226723163 h)) (Verified.leaf (b:=1092) (c:=1701) (d:=955) (reject5226723190 h))))) (Verified.cut (Verified.cut (Verified.cut (Verified.leaf (b:=1092) (c:=1701) (d:=964) (reject5226723199 h)) (Verified.leaf (b:=1092) (c:=1702) (d:=731) (reject5226725153 h))) (Verified.cut (Verified.leaf (b:=1092) (c:=1944) (d:=1135) (reject5227254811 h)) (Verified.leaf (b:=1092) (c:=1944) (d:=1189) (reject5227254865 h)))) (Verified.cut (Verified.cut (Verified.leaf (b:=1093) (c:=1701) (d:=958) (reject5231506162 h)) (Verified.leaf (b:=1093) (c:=1701) (d:=966) (reject5231506170 h))) (Verified.cut (Verified.leaf (b:=1093) (c:=1944) (d:=1201) (reject5232037846 h)) (Verified.leaf (b:=1093) (c:=1944) (d:=1929) (reject5232038574 h)))))))
+theorem sweep2 (h:Layer view2): Verified Empty pile2 :=(ruled2q0 h)
+#print axioms sweep2
+end Marks
+end K3.Fair.Reef

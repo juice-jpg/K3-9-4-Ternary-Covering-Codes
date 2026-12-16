@@ -1,0 +1,121 @@
+import LagoonBill
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
+namespace K3.Fair.Marsh
+set_option maxHeartbeats 18000000
+set_option exponentiation.threshold 1500000
+open K3.OldPacket K3.OldSheet K3.OldTide
+open K3.OldCut (flag)
+variable {n m a b c d x y z w i j t s l r k p q u h e g f₁ f₂ : Nat}
+variable {cs ds H M L C D P V U : List Nat} {f:Nat→Nat} {v:Quad}
+open K3.Fair.Lagoon (Price off power panel7 within ceilingL ceilingM take)
+structure Live (x:Nat) (M L:List Nat):Prop where
+ high:x<3^7
+ mid:Good 7 M
+ low:Good 7 L
+ m:M.length=6
+ l:L.length=7
+ rich:∀i<7,∀a<3,4≤qty i a x+hits M i a+hits L i a
+ depth:∀i<7,∀a<3,qty i a x=0→6≤2*hits M i a+hits L i a
+ cover:∀t<3^7,dist 7 x t≤4 ∨ (∃ y∈M, dist 7 y t≤3) ∨ (∃ z∈L,dist 7 z t≤2)
+theorem Live.image (B:Live x M L)(I:Iso 7 f) : Live (f x) (M.map f) (L.map f):=by
+  have im {C:List Nat}(g:Good 7 C) : Good 7 (C.map f):=by
+    intro w h;obtain ⟨y,m,rfl⟩:=List.mem_map.mp h;exact I.valid _ (g _ m)
+  refine ⟨I.valid _ B.high,im B.mid,im B.low,by rw [List.length_map,B.m],by rw [List.length_map,B.l],?_,?_,?_⟩
+  · intro i hi a ha
+    obtain ⟨j,hj,b,hb,t⟩:=backward I hi ha
+    rw [t _ B.high,hits,hits,recall B.mid t,recall B.low t]
+    exact B.rich _ hj _ hb
+  · intro i hi a ha
+    obtain ⟨j,hj,b,hb,t⟩:=backward I hi ha
+    rw [t _ B.high,hits,hits,recall B.mid t,recall B.low t]
+    exact B.depth _ hj _ hb
+  intro t ht
+  obtain ⟨w,hw,rfl⟩:=I.onto _ ht
+  rcases B.cover _ hw with h|⟨a,ma,h⟩|⟨a,ma,h⟩
+  · exact .inl (by rwa [I.dists _ _ B.high hw])
+  · exact .inr (.inl ⟨_,List.mem_map_of_mem ma,by rwa [I.dists _ _ (B.mid _ ma) hw]⟩)
+  exact .inr (.inr ⟨_,List.mem_map_of_mem ma,by rwa [I.dists _ _ (B.low _ ma) hw]⟩)
+theorem Live.rearrange (B:Live x M L)(h:M.Perm C):Live x C L:=by
+  refine ⟨B.high,fun _ m=>B.mid _ (h.mem_iff.mpr m),B.low,h.length_eq.symm.trans B.m,B.l,?_,?_,?_⟩
+  · intro i hi a ha;rw [hits,←total_perm h];exact B.rich _ hi _ ha
+  · intro i hi a ha;rw [hits,←total_perm h];exact B.depth _ hi _ ha
+  intro t ht
+  rcases B.cover t ht with n|⟨u,hu,n⟩|n
+  · exact .inl n
+  · exact .inr (.inl ⟨_,h.mem_iff.mp hu,n⟩)
+  exact .inr (.inr n)
+
+def small (v:Quad):=[v.b,v.c,v.d]
+def point (m i a x:Nat) (C:List Nat) :=
+ if m=0 then 4-qty i a x-hits C i a else
+ if qty i a x=0 then 6-2*hits C i a else 0
+def bill (m x:Nat)(C:List Nat)(s:Nat):=total (List.range 7) (fun i=>
+ point m i 0 x C*T s i 0+point m i 1 x C*T s i 1+point m i 2 x C*T s i 2)
+theorem charge {D:List Nat} (g:Good 7 D) (m s:Nat)
+    (q:∀i<7,∀a<3,point m i a x C≤hits D i a):bill m x C s ≤total D (duty s 7):=by
+  rw [total_eq D _ _ (fun y z=>dutyForm s 7 y (g y z)),total_swap _ _ (fun y i=>T s i (byPlace y i))]
+  apply total_le;intro i mi
+  change _≤toll D s i
+  rw [price]
+  have k:=q i (List.mem_range.mp mi)
+  exact Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_right _ (k 0 (by decide))) (Nat.mul_le_mul_right _ (k 1 (by decide)))) (Nat.mul_le_mul_right _ (k 2 (by decide)))
+theorem middle (B:Live x (C++M) L): Good 7 M:=fun _ m=>B.mid _ (List.mem_append.mpr (.inr m))
+theorem Live.levy (B:Live x (C++M) L)(s t:Nat):
+    bill 0 x C s + bill 1 x C t ≤
+    (total M (duty s 7)+2*total M (duty t 7)) + (total L (duty s 7)+total L (duty t 7)):=by
+  have p:=charge (x:=x) (C:=C) (One.append (middle B) B.low) 0 s (by
+    intro i hi a ha;have r:=B.rich i hi a ha
+    simp only [point,hits,total_append,if_true] at r ⊢
+    omega)
+  have q:=charge (x:=x) (C:=C) (One.append (One.append (middle B) (middle B)) B.low) 1 t (by
+    intro i hi a ha
+    by_cases k:qty i a x=0
+    · have r:=B.depth i hi a ha k
+      simp only [point,Nat.one_ne_zero,if_false,if_pos k,hits,total_append] at r ⊢
+      omega
+    simp [point,k])
+  simp only [total_append] at p q
+  omega
+theorem Live.paid (B:Live x (C++M) L)(hk:bounded k 511):
+    due 7 k≤ cell (wave 7 k 7 4) x+take C k 3+take M k 3+take L k 2:=by
+  let gain:=fun r y t=>if dist 7 y t≤r then cell k t else 0
+  have eq {P:List Nat} (g:Good 7 P) (r:Nat):
+      take P k r=total (List.range (3^7)) (fun t=>total P (fun y=>gain r y t)):=by
+    rw [take,←total_swap P _ (gain r)]
+    exact total_eq _ _ _ (fun _ m=>shore hk (by decide:7≤8) (g _ m) r)
+  have a:take (C++M) k 3=take C k 3+take M k 3:=total_append _ _ _
+  rw [Nat.add_assoc (cell _ x) _ _,←a,funds hk (by decide:7≤8),shore hk (by decide:7≤8) B.high,
+    eq B.mid,eq B.low,←total_add,←total_add]
+  apply total_le;intro v mv
+  have via {y r:Nat} {xs:List Nat}(m:y∈xs)(h:dist 7 y v≤r):cell k v≤total xs (fun z=>gain r z v):=by
+    have g:=term_le_total m (fun z=>gain r z v)
+    rwa [show gain r y v=cell k v from if_pos h] at g
+  rcases B.cover _ (List.mem_range.mp mv) with m|⟨y,h,t⟩|⟨y,h,t⟩
+  · rw [if_pos m];omega
+  · have g:=via h t;omega
+  have g:=via h t;omega
+def ready (x:Nat) (C:List Nat) (p:Nat) (d:Price) :=
+  (d.k &&& panel 2187 511 == d.k) && decide (d.l<half ∧ d.m<half) &&
+  fit 2187 (off d) d.l && (p &&& OldCut.signed (power d) (d.m+1) == 0) &&
+  decide (cell (wave 7 d.k 7 4) x+take C d.k 3 + (6-C.length)*d.m+7*d.l <
+    due 7 d.k + bill 0 x C d.s+bill 1 x C d.t)
+theorem paid (B:Live x (C++M) L)(d:Price)(mask:∀w∈M, flag p w)
+    (h:ready x C p d=true) : False:=by
+  simp only [ready,Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨sig,sl,sm⟩,low⟩,mid⟩,z⟩:=h
+  have k:=clean (p:=511) sig (by decide)
+  have a:=B.levy d.s d.t;have t:=B.paid k
+  have l:=ceilingL k B.low low sl
+  have m:=ceilingM k (middle B) mask mid sm
+  rw [B.l] at l
+  have r:=B.m;rw [List.length_append] at r
+  rw [show 6-C.length=M.length by omega] at z
+  omega
+def Empty (v:Quad):=∀{M L},Live v.a (small v++M) L→False
+theorem finish (b:Price)(h:ready v.a (small v) panel7 b=true):Empty v:=by
+  intro M L B
+  exact paid B b (fun _ m=>within (middle B _ m)) h
+#print axioms finish
+end K3.Fair.Marsh

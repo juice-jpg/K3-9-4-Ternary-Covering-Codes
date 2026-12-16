@@ -1,0 +1,19 @@
+{
+  "toolchain": "Lean (version 4.19.0, commit 6caaee842e94, Release)",
+  "git": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+  "flags": [
+    "--trust=0",
+    "-j 1",
+    "-DwarningAsError=true"
+  ],
+  "staged_modules_verified": 3885,
+  "main_dependency_closure": 3874,
+  "main_theorem": "K3.lower15 : K3.LowerBound 9 4 15",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "original_archive_sha256": "4b3f26bffcd0ac4ba1c9f9b54e3e36ea4b7357dab4776daa26750e27cc6d736a",
+  "independent_check": "Final source compiled with existing Lean 4.19 dependency objects; not a fresh full build."
+}

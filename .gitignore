@@ -1,0 +1,7 @@
+/fresh/
+/checked.json
+/.lake/
+*.olean
+*.ilean
+*.zip
+__pycache__/

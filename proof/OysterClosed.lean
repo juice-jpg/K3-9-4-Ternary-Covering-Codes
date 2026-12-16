@@ -1,0 +1,73 @@
+import OysterDeck000
+import OysterDeck001
+import OysterDeck002
+import OysterDeck003
+import OysterDeck004
+import OysterDeck005
+import OysterDeck006
+import OysterDeck007
+import OysterDeck008
+import OysterDeck009
+import OysterDeck010
+import OysterDeck011
+import OysterDeck012
+import OysterDeck013
+import OysterDeck014
+import OysterDeck015
+import OysterDeck016
+import OysterDeck017
+import OysterDeck018
+import OysterDeck019
+import OysterDeck020
+import OysterDeck021
+import OysterDeck022
+import OysterDeck023
+import OysterDeck024
+import OysterDeck025
+import OysterDeck026
+import OysterDeck027
+import OysterDeck028
+import OysterDeck029
+import OysterDeck030
+import OysterDeck031
+import OysterDeck032
+import OysterDeck033
+import OysterDeck034
+import OysterDeck035
+import OysterDeck036
+import OysterDeck037
+import OysterDeck038
+import OysterDeck039
+import OysterDeck040
+import OysterDeck041
+import OysterDeck042
+import OysterDeck043
+import OysterDeck044
+import OysterDeck045
+import OysterDeck046
+import OysterDeck047
+import OysterDeck048
+import OysterDeck049
+import OysterDeck050
+import OysterDeck051
+import OysterDeck052
+import OysterDeck053
+import OysterDeck054
+import OysterDeck055
+import OysterDeck056
+import OysterDeck057
+import OysterDeck058
+import OysterDeck059
+import OysterDeck060
+import OysterDeck061
+import OysterDeck062
+import OysterDeck063
+import OysterDeck064
+namespace K3.Oyster
+set_option maxHeartbeats 220000000
+set_option maxRecDepth 7000
+set_option exponentiation.threshold 1500000
+theorem OysterClosedOK : Span terminate 0 9351:=
+  (spanJoin (spanJoin (spanJoin (spanJoin (spanJoin (spanJoin OysterDeck000OK OysterDeck001OK) (spanJoin OysterDeck002OK OysterDeck003OK)) (spanJoin (spanJoin OysterDeck004OK OysterDeck005OK) (spanJoin OysterDeck006OK OysterDeck007OK))) (spanJoin (spanJoin (spanJoin OysterDeck008OK OysterDeck009OK) (spanJoin OysterDeck010OK OysterDeck011OK)) (spanJoin (spanJoin OysterDeck012OK OysterDeck013OK) (spanJoin OysterDeck014OK OysterDeck015OK)))) (spanJoin (spanJoin (spanJoin (spanJoin OysterDeck016OK OysterDeck017OK) (spanJoin OysterDeck018OK OysterDeck019OK)) (spanJoin (spanJoin OysterDeck020OK OysterDeck021OK) (spanJoin OysterDeck022OK OysterDeck023OK))) (spanJoin (spanJoin (spanJoin OysterDeck024OK OysterDeck025OK) (spanJoin OysterDeck026OK OysterDeck027OK)) (spanJoin (spanJoin OysterDeck028OK OysterDeck029OK) (spanJoin OysterDeck030OK OysterDeck031OK))))) (spanJoin (spanJoin (spanJoin (spanJoin (spanJoin OysterDeck032OK OysterDeck033OK) (spanJoin OysterDeck034OK OysterDeck035OK)) (spanJoin (spanJoin OysterDeck036OK OysterDeck037OK) (spanJoin OysterDeck038OK OysterDeck039OK))) (spanJoin (spanJoin (spanJoin OysterDeck040OK OysterDeck041OK) (spanJoin OysterDeck042OK OysterDeck043OK)) (spanJoin (spanJoin OysterDeck044OK OysterDeck045OK) (spanJoin OysterDeck046OK OysterDeck047OK)))) (spanJoin (spanJoin (spanJoin (spanJoin OysterDeck048OK OysterDeck049OK) (spanJoin OysterDeck050OK OysterDeck051OK)) (spanJoin (spanJoin OysterDeck052OK OysterDeck053OK) (spanJoin OysterDeck054OK OysterDeck055OK))) (spanJoin (spanJoin (spanJoin OysterDeck056OK OysterDeck057OK) (spanJoin OysterDeck058OK OysterDeck059OK)) (spanJoin (spanJoin OysterDeck060OK OysterDeck061OK) (spanJoin OysterDeck062OK (spanJoin OysterDeck063OK OysterDeck064OK)))))))
+#print axioms OysterClosedOK
+end K3.Oyster
